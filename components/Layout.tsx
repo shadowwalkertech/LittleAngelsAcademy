@@ -131,9 +131,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
       {/* Main Navbar */}
       <header
-        className={`w-full transition-all duration-300 font-sans ${
-          isScrolled ? "nav-sticky" : "relative bg-white border-b border-gray-100"
-        }`}
+        className={`w-full transition-all duration-300 font-sans ${isScrolled ? "nav-sticky" : "relative bg-white border-b border-gray-100"
+          }`}
       >
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-3.5 flex justify-between items-center">
           {/* Logo Left */}
@@ -162,7 +161,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <nav className="hidden lg:flex items-center gap-1.5">
             {navLinks.map((link) => {
               const isSelected = router.pathname === link.path;
-              return link.isExternal ? (
+              return false ? (
                 <a
                   key={link.name}
                   href={link.path}
@@ -176,11 +175,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 <Link
                   key={link.name}
                   href={link.path}
-                  className={`px-3 py-2 text-[14px] font-bold tracking-wide uppercase transition-all duration-250 ${
-                    isSelected
+                  className={`px-3 py-2 text-[14px] font-bold tracking-wide uppercase transition-all duration-250 ${isSelected
                       ? "text-red-school border-b-2 border-red-school"
                       : "text-primary hover:text-red-school"
-                  }`}
+                    }`}
                 >
                   {link.name}
                 </Link>
@@ -212,9 +210,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
       {/* Mobile Drawer Slide-out Navigation */}
       <div
-        className={`fixed inset-0 z-[100] transition-opacity duration-300 lg:hidden ${
-          isMobileMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
-        }`}
+        className={`fixed inset-0 z-[100] transition-opacity duration-300 lg:hidden ${isMobileMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+          }`}
       >
         {/* Backdrop overlay */}
         <div
@@ -224,9 +221,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
         {/* Drawer Panel */}
         <div
-          className={`absolute top-0 bottom-0 right-0 w-[280px] max-w-full bg-white shadow-2xl p-6 flex flex-col justify-between transition-transform duration-300 ${
-            isMobileMenuOpen ? "translate-x-0" : "translate-x-full"
-          }`}
+          className={`absolute top-0 bottom-0 right-0 w-[280px] max-w-full bg-white shadow-2xl p-6 flex flex-col justify-between transition-transform duration-300 ${isMobileMenuOpen ? "translate-x-0" : "translate-x-full"
+            }`}
         >
           <div>
             {/* Header in Drawer */}
@@ -259,7 +255,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <nav className="flex flex-col gap-4 font-sans">
               {navLinks.map((link) => {
                 const isSelected = router.pathname === link.path;
-                return link.isExternal ? (
+                return false ? (
                   <a
                     key={link.name}
                     href={link.path}
@@ -273,9 +269,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                   <Link
                     key={link.name}
                     href={link.path}
-                    className={`text-[15px] font-bold py-1 uppercase tracking-wide border-b border-gray-50 ${
-                      isSelected ? "text-red-school" : "text-primary hover:text-red-school"
-                    }`}
+                    className={`text-[15px] font-bold py-1 uppercase tracking-wide border-b border-gray-50 ${isSelected ? "text-red-school" : "text-primary hover:text-red-school"
+                      }`}
                   >
                     {link.name}
                   </Link>
